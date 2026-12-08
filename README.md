@@ -21,3 +21,16 @@ If you have installed [Docker](https://docs.docker.com/get-docker/), you can sim
 To install: `npm install -g @webhooksite/cli`
 
 Then you can run e.g. `whcli help`
+
+## Self-hosted (fork)
+
+Para instâncias self-hosted do Webhook.site (socket.io 2.x / Engine.IO v3, canal público):
+
+```bash
+export WH_API=https://sua-instancia
+export WH_WS_HOST=wss://sua-instancia
+export WH_WS_PUBLIC=1   # assina o canal público <token> em vez de private-token.<token>
+whcli forward --token=<TOKEN> --target=http://localhost:8080 --listen-timeout=0
+```
+
+Este fork usa `socket.io-client` 2.x (EIO=3), incompatível com servidores EIO=4.
