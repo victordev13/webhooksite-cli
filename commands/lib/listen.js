@@ -11,7 +11,11 @@ export default (tokenId, apiKey, onRequest) => {
         auth: {headers}
     })
 
-    let channel = echo.private(`token.${tokenId}`);
+    // Self-hosted Webhook.site instances broadcast on a PUBLIC channel (name = token id),
+    // without /broadcasting/auth. Enable with WH_WS_PUBLIC=1 (or `ws-public: true` in whcli.yaml).
+    const channel = ['1', 'true'].includes(String(process.env.WH_WS_PUBLIC).toLowerCase())
+        ? echo.channel(tokenId)
+        : echo.private(`token.${tokenId}`);
 
     channel.socket.on('connect', (error) => {
         logger.info('Connected to Websocket. Listening for requests.', { error })

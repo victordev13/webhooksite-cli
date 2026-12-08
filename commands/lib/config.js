@@ -14,6 +14,9 @@ const ENV_MAP = {
     'query': 'WH_QUERY',
     'log-level': 'WH_LOG_LEVEL',
     'rewrite': 'WH_REWRITE',
+    'api': 'WH_API',
+    'ws-host': 'WH_WS_HOST',
+    'ws-public': 'WH_WS_PUBLIC',
 };
 
 export function loadConfig(path = CONFIG_PATH) {
