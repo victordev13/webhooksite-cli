@@ -57,6 +57,15 @@ Teste enviando um request para a URL do token:
 curl -X POST https://sua-instancia.exemplo.com/<TOKEN> -d teste=1
 ```
 
+Em vez de variáveis de ambiente, é possível usar o `~/.config/whcli/whcli.yaml` (variáveis de ambiente têm prioridade):
+
+```yaml
+api: https://sua-instancia.exemplo.com       # = WH_API
+ws-host: wss://sua-instancia.exemplo.com     # = WH_WS_HOST
+ws-public: true                              # = WH_WS_PUBLIC
+listen-timeout: 0
+```
+
 Sucesso: o log mostra `Connected to Websocket. Listening for requests.` e o request chega no `--target`. Use `WH_LOG_LEVEL=trace` para depurar.
 
 Observações:

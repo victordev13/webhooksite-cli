@@ -12,8 +12,8 @@ export default (tokenId, apiKey, onRequest) => {
     })
 
     // Instâncias self-hosted do Webhook.site publicam em canal PÚBLICO (nome = id do token),
-    // sem passar por /broadcasting/auth. Ative com WH_WS_PUBLIC=1.
-    const channel = process.env.WH_WS_PUBLIC === '1'
+    // sem passar por /broadcasting/auth. Ative com WH_WS_PUBLIC=1 (ou `ws-public: true` no whcli.yaml).
+    const channel = ['1', 'true'].includes(String(process.env.WH_WS_PUBLIC).toLowerCase())
         ? echo.channel(tokenId)
         : echo.private(`token.${tokenId}`);
 
